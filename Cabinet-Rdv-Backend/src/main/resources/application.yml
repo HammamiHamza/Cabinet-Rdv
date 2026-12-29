@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  datasource:
+    # H2 (fichier local) par défaut. Pour PostgreSQL : DB_URL=jdbc:postgresql://localhost:5432/rdv
+    url: ${DB_URL:jdbc:h2:file:./data/rdv;AUTO_SERVER=TRUE}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  # L'envoi d'e-mails s'active en définissant SPRING_MAIL_HOST, SPRING_MAIL_PORT,
+  # SPRING_MAIL_USERNAME, SPRING_MAIL_PASSWORD et EMAIL_ENABLED=true (voir README).
+  mail:
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-change-me-please-change-me-123456}
+    expiration-minutes: 480
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+  agenda:
+    start-hour: 8
+    end-hour: 18
+    slot-minutes: 30
+    working-days: MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY
+  reminders:
+    enabled: true
+    hours-before: 24
+    cron: "0 */10 * * * *"
+  notifications:
+    clinic-name: ${CLINIC_NAME:Cabinet médical}
+    email-enabled: ${EMAIL_ENABLED:false}
+    email-from: ${EMAIL_FROM:no-reply@cabinet.tn}
+    sms-provider: ${SMS_PROVIDER:log}        # log (journal seulement) ou twilio
+    default-country-code: "+216"
+    twilio:
+      account-sid: ${TWILIO_SID:}
+      auth-token: ${TWILIO_TOKEN:}
+      from: ${TWILIO_FROM:}
+  booking:
+    auto-confirm: false          # true : les réservations en ligne sont confirmées automatiquement
+    cancel-min-hours: 2          # délai minimum pour qu'un patient annule en ligne
+    max-active-per-patient: 3    # rendez-vous à venir simultanés par patient
+    max-days-ahead: 60
+    min-lead-minutes: 60

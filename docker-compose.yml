@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rdv
+      POSTGRES_USER: rdv
+      POSTGRES_PASSWORD: rdv
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rdv
+      DB_USER: rdv
+      DB_PASSWORD: rdv
+      JWT_SECRET: ${JWT_SECRET:-change-me-please-change-me-please-change-me-123456}
+      CLINIC_NAME: ${CLINIC_NAME:-Cabinet médical}
+      # Rappels par e-mail (laisser vide pour désactiver)
+      EMAIL_ENABLED: ${EMAIL_ENABLED:-false}
+      EMAIL_FROM: ${EMAIL_FROM:-no-reply@cabinet.tn}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      # Rappels par SMS : log (simulation) ou twilio
+      SMS_PROVIDER: ${SMS_PROVIDER:-log}
+      TWILIO_SID: ${TWILIO_SID:-}
+      TWILIO_TOKEN: ${TWILIO_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  dbdata:
