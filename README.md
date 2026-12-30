@@ -10,14 +10,14 @@ Application web pour un cabinet médical : plusieurs médecins, agenda hebdomada
 
 ### 1. Backend (port 8080)
 ```bash
-cd backend
+cd Cabinet-Rdv-Backend
 mvn spring-boot:run
 ```
 Base H2 locale créée dans `backend/data/`. Documentation de l'API : http://localhost:8080/swagger-ui.html
 
 ### 2. Frontend (port 4200)
 ```bash
-cd frontend
+cd Cabinet-Rdv-Frontend
 npm install
 npm start
 ```

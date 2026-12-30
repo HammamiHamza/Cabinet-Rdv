@@ -9,7 +9,7 @@ services:
       - dbdata:/var/lib/postgresql/data
 
   backend:
-    build: ./backend
+    build: ./Cabinet-Rdv-Backend
     environment:
       DB_URL: jdbc:postgresql://db:5432/rdv
       DB_USER: rdv
@@ -32,7 +32,7 @@ services:
       - db
 
   frontend:
-    build: ./frontend
+    build: ./Cabinet-Rdv-Frontend
     ports:
       - "4200:80"
     depends_on:
